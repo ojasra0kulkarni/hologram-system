@@ -1,16 +1,50 @@
 # hologram-system
 
-Interactive pseudo-holographic display. A PC webcam tracks your hands, a
-gesture engine turns that into object-control commands, and an iPhone under a
-4-sided acrylic pyramid renders the object locally in four views.
+**Pick up a 3D model with your bare hands and turn it in mid-air.**
 
-Only compact state crosses the network — **70 bytes per frame**. No camera
-frames, no rendered video, no cloud, no internet after load.
+A volumetric display built on the Pepper's Ghost illusion: a phone lying flat
+under a four-sided acrylic pyramid projects four synchronised views, and the
+reflections converge into an object that appears to float inside the glass —
+viewable from every side, with no headset, no glasses, and nothing worn.
+
+Then you reach out and grab it. A webcam watches your hands, a gesture engine
+turns that into rotate, scale and select, and the object responds in real time.
+No mouse, no controller, no touchscreen. The interface is your hands and the
+object is in the air between them.
 
 ```
-  webcam ─▶ MediaPipe ─▶ gesture engine ─▶ WebSocket ─▶ iPhone ─▶ pyramid
+  webcam ─▶ MediaPipe ─▶ gesture engine ─▶ WebSocket ─▶ phone ─▶ pyramid
            (13 ms)       (deltas only)     (70 B)      (4 views)
 ```
+
+**Any glTF model loads**, which is what makes it more than a demo — export from
+Fusion 360, SolidWorks, Blender or CAD and your own geometry is what you are
+holding. The plugin pipeline means adding an object is a file, not a code
+change.
+
+### Where this goes
+
+The interaction — *walk up, reach in, turn the thing over* — is the point, and
+it transfers:
+
+- **Engineering & CAD review** — put an assembly on the table and let the room
+  walk around it, instead of four people crowded behind one monitor
+- **Medical imaging & education** — anatomy and scan volumes you can rotate by
+  hand while explaining them
+- **Product & architectural presentation** — a physical object on a desk at a
+  pitch, not another slide
+- **Museums, retail and exhibitions** — an unattended display nobody has to be
+  taught to use, because reaching for something is not a skill
+- **Classrooms** — molecules, mechanisms and structures at the front of a room,
+  turned by whoever is talking
+
+### Built to be trusted in a room
+
+Only compact state crosses the network — **70 bytes per frame**. No camera
+frames, no rendered video, no cloud, and no internet after load. The webcam feed
+never leaves the PC; the phone receives numbers and draws them itself. That is a
+privacy property and a latency one at the same time: there is no upload to wait
+for, and nothing to intercept.
 
 ---
 
