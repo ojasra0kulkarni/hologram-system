@@ -38,6 +38,41 @@ it transfers:
 - **Classrooms** — molecules, mechanisms and structures at the front of a room,
   turned by whoever is talking
 
+### Measured, not estimated
+
+Every number below comes from a timed run on the reference machine (Windows 11
+laptop, RTX 3050, built-in 640×480 webcam, MediaPipe on CPU), using a monotonic
+clock. Two scenarios: an empty frame, and an operator actually waving their
+hands at it for 57 seconds.
+
+| Stage | Empty scene | Hands tracking | p95 | Worst |
+| --- | --- | --- | --- | --- |
+| CV inference | **13.0 ms** | 12.5 ms | 20.1 ms | 23.1 ms |
+| Camera → hand state | **14.9 ms** | 21.3 ms | 28.5 ms | 37.7 ms |
+| Gesture engine + control loop | 0.38 ms | 1.55 ms | — | — |
+| Control message on the wire | **70 bytes** | 70 bytes | — | — |
+| Loopback round trip | **0.35 ms** | — | — | — |
+
+| Throughput | |
+| --- | --- |
+| Capture / inference rate | **30.0 fps sustained**, 29.8 / 29.6 under load |
+| Frames dropped | 18 of 1680 — **1.1 %**, the latest-wins policy working |
+| Hands detected | **86 %** of frames, up to 2 tracked at once |
+| Inference headroom | ~20 ms slack per 33 ms frame, roughly 2× |
+
+**The camera is the bottleneck, not the model.** Inference costs 13 ms against
+a 33 ms frame period, so the dominant term in the budget is simply how often the
+sensor produces a frame. The single largest win in the whole project was a
+config value: forcing manual exposure took the webcam from 7.5 fps to 30 fps and
+cut worst-case hand staleness from ~148 ms to ~48 ms — a 4× reduction in the
+largest term, from one line.
+
+End-to-end photon-to-pixel over Wi-Fi is **projected at 65–85 ms** and is
+deliberately listed as projected: the loopback path is measured, the wireless
+leg to the phone is not yet. [docs/latency.md](docs/latency.md) has the full
+budget, the methodology, and the two debug-viewer bugs that were inflating the
+numbers before they were found.
+
 ### Built to be trusted in a room
 
 Only compact state crosses the network — **70 bytes per frame**. No camera
@@ -70,8 +105,8 @@ for what is verified and what still needs a human with the physical pyramid.
 Three objects ship: a glowing blue **Atom**, an original **Holographic Core**,
 and an **Arc Reactor** loaded from a downloaded glTF model.
 
-Measured on the reference machine: 30 fps capture, 13 ms inference,
-14.9 ms camera→hand-state, 0.35 ms loopback RTT, 70-byte control messages.
+Performance is broken out in full above under
+[Measured, not estimated](#measured-not-estimated).
 
 ---
 
