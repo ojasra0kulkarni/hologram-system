@@ -1,0 +1,10 @@
+# Phase 1 (vision) dependencies.
+# Pinned to what was verified on the reference machine
+# (Windows 11, Python 3.11.4, RTX 3050 laptop).
+#
+# mediapipe pulls in opencv-contrib-python, protobuf, absl-py, matplotlib
+# and sounddevice transitively -- do NOT also install opencv-python, the two
+# packages provide the same `cv2` module and will shadow each other.
+
+mediapipe==1.0.1
+numpy>=2.0,<3

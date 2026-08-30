@@ -1,0 +1,336 @@
+/* Hologram system UI.
+   Dark by necessity, not taste: the pyramid reflects emitted light, so any
+   non-black pixel on the phone becomes visible glow in the acrylic. */
+
+:root {
+  --bg: #07090d;
+  --panel: #0d1219;
+  --panel-2: #111926;
+  --line: #1e2b3a;
+  --text: #d7e3f0;
+  --muted: #7d8fa3;
+  --accent: #39d0ff;
+  --good: #58e08a;
+  --warn: #ffc451;
+  --bad: #ff6b7a;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #000;
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  overscroll-behavior: none;
+}
+
+#app { height: 100%; }
+
+/* ---------------------------------------------------------------- dev UI */
+
+.dev {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100%;
+  background: var(--bg);
+}
+
+.dev header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+.dev header h1 {
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.grid4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  padding: 10px;
+  min-height: 0;
+}
+
+.panel {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel > .title {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  z-index: 3;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: rgba(0, 0, 0, 0.55);
+  padding: 3px 8px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.panel .stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: #000;
+}
+
+.panel canvas, .panel img, .panel video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.overlay-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.readout {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.6);
+  padding: 6px 9px;
+  border-radius: 5px;
+  text-align: right;
+  pointer-events: none;
+  white-space: pre;
+}
+
+/* ---------------------------------------------------------------- footer */
+
+.dev footer {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 8px 16px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+
+.stat b { color: var(--text); font-weight: 600; }
+.stat.good b { color: var(--good); }
+.stat.warn b { color: var(--warn); }
+.stat.bad b { color: var(--bad); }
+
+/* --------------------------------------------------------------- controls */
+
+button, select, input[type="number"], input[type="text"] {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:hover, select:hover { border-color: var(--accent); }
+button.active { background: var(--accent); color: #04222c; border-color: var(--accent); font-weight: 600; }
+button.primary { background: var(--accent); color: #04222c; font-weight: 600; border-color: var(--accent); }
+
+label.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------ calibration */
+
+.calib {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(4, 7, 11, 0.94);
+  display: none;
+  overflow: auto;
+  padding: 24px;
+}
+
+.calib.open { display: block; }
+
+.calib .sheet {
+  max-width: 980px;
+  margin: 0 auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.calib h2 { margin: 0 0 4px; font-size: 16px; color: var(--accent); }
+.calib p.hint { margin: 0 0 18px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+
+.calib .row {
+  display: grid;
+  grid-template-columns: 130px 1fr 70px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.calib .row label { font-size: 12px; color: var(--muted); }
+.calib .row output { font-family: var(--mono); font-size: 11px; text-align: right; }
+.calib input[type="range"] { width: 100%; }
+
+.views-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.view-card {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.view-card h3 {
+  margin: 0 0 10px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.btn-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.btn-row button { padding: 4px 8px; font-size: 11px; }
+
+/* ------------------------------------------------------------- hologram */
+
+.holo {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  overflow: hidden;
+}
+
+.holo canvas { display: block; width: 100%; height: 100%; }
+
+.holo .hud {
+  position: absolute;
+  top: env(safe-area-inset-top, 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  background: rgba(0, 0, 0, 0.7);
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+
+.holo .hud.hidden { opacity: 0; }
+
+.holo .exit {
+  position: absolute;
+  bottom: calc(env(safe-area-inset-bottom, 12px) + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  opacity: 0.25;
+  transition: opacity 0.3s;
+}
+
+.holo .exit:hover, .holo .exit:active { opacity: 1; }
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: var(--muted);
+  vertical-align: middle;
+}
+.status-dot.open { background: var(--good); }
+.status-dot.connecting { background: var(--warn); }
+.status-dot.closed, .status-dot.error { background: var(--bad); }
+
+/* ----------------------------------------------------------------- landing */
+
+.landing {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--bg);
+}
+
+.landing .card {
+  max-width: 460px;
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px;
+  text-align: center;
+}
+
+.landing h1 { font-size: 20px; margin: 0 0 6px; color: var(--accent); }
+.landing p { color: var(--muted); font-size: 13px; line-height: 1.7; }
+.landing button { width: 100%; padding: 14px; font-size: 15px; margin-top: 16px; }
+
+.error-box {
+  background: rgba(255, 107, 122, 0.1);
+  border: 1px solid var(--bad);
+  color: var(--bad);
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 12px 0;
+  text-align: left;
+}
+
+@media (max-width: 900px) {
+  .grid4 { grid-template-columns: 1fr; grid-template-rows: repeat(4, minmax(220px, 1fr)); }
+}

@@ -1,0 +1,81 @@
+{
+  "camera": {
+    "index": 0,
+    "backend": "dshow",
+    "width": 640,
+    "height": 480,
+    "fps": 30,
+    "fourcc": "MJPG",
+    "buffer_size": 1,
+    "flip_horizontal": true,
+    "autofocus": false,
+    "warmup_frames": 5,
+    "open_timeout_s": 5.0,
+    "auto_exposure": false,
+    "exposure": -5.0,
+    "low_light_warn_level": 12.0
+  },
+  "mediapipe": {
+    "model_path": "models/hand_landmarker.task",
+    "num_hands": 2,
+    "min_hand_detection_confidence": 0.5,
+    "min_hand_presence_confidence": 0.5,
+    "min_tracking_confidence": 0.5,
+    "delegate": "auto",
+    "running_mode": "live_stream"
+  },
+  "diagnostics": {
+    "fps_window": 60,
+    "latency_window": 120,
+    "stats_hz": 5,
+    "log_level": "INFO"
+  },
+  "debug": {
+    "draw_landmarks": true,
+    "draw_connections": true,
+    "draw_handedness": true,
+    "draw_stats": true,
+    "performance_mode": false
+  },
+  "gesture": {
+    "pinch_on_ratio": 0.45,
+    "pinch_off_ratio": 0.6,
+    "pinch_open_ratio": 1.6,
+    "position_min_cutoff": 1.2,
+    "position_beta": 0.03,
+    "pinch_min_cutoff": 1.5,
+    "pinch_beta": 0.02,
+    "track_timeout_s": 0.35,
+    "active_region": [
+      0.15,
+      0.85,
+      0.15,
+      0.85
+    ],
+    "rotate_gain": 3.2,
+    "rotate_deadzone": 0.004,
+    "max_rotation_step": 0.35,
+    "scale_gain": 1.0,
+    "scale_deadzone": 0.006,
+    "max_scale_step": 0.12,
+    "pause_hold_frames": 3,
+    "resume_hold_frames": 4,
+    "min_scale_span": 0.05,
+    "translate_gain": 2.2,
+    "translate_deadzone": 0.004,
+    "max_translate_step": 0.25,
+    "spread_gain": 1.4,
+    "spread_deadzone": 0.012,
+    "scale_min_confidence": 0.5,
+    "scale_cooldown_s": 0.45
+  },
+  "network": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "send_hz": 60.0,
+    "idle_send_hz": 10.0,
+    "stale_packet_ms": 120,
+    "ping_interval_s": 5.0,
+    "client_dist": "client/dist"
+  }
+}

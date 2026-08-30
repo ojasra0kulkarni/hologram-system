@@ -1,0 +1,25 @@
+# Dependencies — reproducible from the lockfiles.
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Build output
+client/dist/
+dist/
+build/
+
+# Secrets & machine-local config
+.env
+.env.local
+*.local
+
+# OS noise
+Thumbs.db
+.DS_Store
+
+# Large binaries — fetched at setup rather than cloned every time.
+# See "Assets" in the README for where each comes from.
+models/*.glb
+models/*.task
